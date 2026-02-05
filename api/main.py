@@ -75,6 +75,15 @@ async def serve_frontend():
     }
 
 
+@app.get("/vite.svg")
+async def serve_vite_svg():
+    """Return vite.svg"""
+    file_path = os.path.join(WEBUI_DIR, "vite.svg")
+    if os.path.exists(file_path):
+        return FileResponse(file_path)
+    return {"error": "File not found"}
+
+
 @app.get("/api/health")
 async def health_check():
     return {"status": "ok"}

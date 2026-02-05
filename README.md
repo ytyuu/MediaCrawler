@@ -181,6 +181,41 @@ uv run python -m api.main
 
 </details>
 
+## ⏱️ 定时任务与服务器部署 (新增功能)
+
+本项目新增了定时任务调度器，支持在服务器上长期运行并自动执行爬取任务。
+
+### 1. 配置任务
+编辑 `scheduler_config.json` 文件，设置爬取任务、关键词和执行间隔：
+
+```json
+{
+  "tasks": [
+    {
+      "name": "小红书 Python 搜索",
+      "platform": "xhs",
+      "crawler_type": "search",
+      "keywords": "python,ai",
+      "interval_hours": 6,
+      "enabled": true,
+      "headless": true
+    }
+  ]
+}
+```
+
+### 2. 启动调度器
+**Windows:**
+双击运行 `start_scheduler.bat`
+
+**Linux/Mac:**
+```bash
+chmod +x start_scheduler.sh
+./start_scheduler.sh
+```
+
+调度器会在后台持续运行，根据配置的时间间隔自动触发爬虫任务。日志保存在 `logs/` 目录下。
+
 <details>
 <summary>🔗 <strong>使用 Python 原生 venv 管理环境（不推荐）</strong></summary>
 

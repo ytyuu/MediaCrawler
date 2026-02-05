@@ -1,0 +1,24 @@
+{
+  "tasks": [
+    {
+      "name": "BILI Python Search",
+      "platform": "bili",
+      "crawler_type": "search",
+      "keywords": "python,ai",
+      "interval_hours": 1,
+      "enabled": true,
+      "headless": true
+    },
+    {
+      "name": "Douyin Coding Search",
+      "platform": "dy",
+      "crawler_type": "search",
+      "keywords": "coding",
+      "interval_minutes": 30,
+      "enabled": false
+    }
+  ],
+  "global_settings": {
+    "max_concurrency": 1
+  }
+}
